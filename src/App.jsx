@@ -1,14 +1,34 @@
-import { useState } from 'react'
-import heroImg from './assets/hero.png'
-import reactLogo from './assets/react.svg'
-import viteLogo from './assets/vite.svg'
-import './App.css'
+import { useState, useEffect } from 'react';
+import AudioPlayer from './components/AudioPlayer';
+import FileUploader from './components/FileUploader';
+import './App.css';
 
 function App() {
-  const [count, setCount] = useState(0)
+  const [song, setSong] = useState(null)
+
+  function handleUpload(file){
+    const url = URL.createObjectURL(file);
+
+    setSong({
+      name: file.name,
+      url: url,
+    });
+  }
+
+  useEffect(() => {
+    return () => {
+      if (song) URL.revokedObjectURL(song.url);
+    };
+  }, [song]);
 
   return (
-    <h1>My React MP3</h1>
+    <div>
+      <h1>MP3 Player</h1>
+      
+      <FileUploader onUpload={handleUpload} />
+
+      {song && <AudioPlayer key={song.url} song={song} />}
+    </div>
   );
 }
 
