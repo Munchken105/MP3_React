@@ -17,7 +17,7 @@ function App() {
 
   useEffect(() => {
     return () => {
-      if (song) URL.revokedObjectURL(song.url);
+      if (song) URL.revokeObjectURL(song.url);
     };
   }, [song]);
 

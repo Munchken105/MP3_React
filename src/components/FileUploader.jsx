@@ -8,7 +8,7 @@ export default function FileUploader({onUpload}){
             alert("Please select a MP3 file");
             return;
         }
-        onUpload();
+        onUpload(file);
     }
     return (
         <div>
